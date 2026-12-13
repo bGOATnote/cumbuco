@@ -127,6 +127,7 @@ def main():
             (h or '').startswith('https://www.google.com/maps/search/?api=1&query=') for h in
             page.locator('a[data-maps]').evaluate_all('els => els.map(e => e.href)')), 'map links built')
         check(page.locator('a[href*="98555173"]').count() >= 2, 'Weidda reachable from Help and Home')
+        check(page.locator('a[href^="https://www.instagram.com/"]').count() == 8, 'instagram links for all 8 places')
 
         page.click('#copy-address')
         page.wait_for_timeout(200)

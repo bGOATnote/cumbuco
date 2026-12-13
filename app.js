@@ -28,7 +28,7 @@
     { lat: -3.6263582, lng: -38.7287087, name: 'Muda' },
     { lat: -3.6265443, lng: -38.7281527, name: 'Wayra Surf Bar' },
     { lat: -3.6257576, lng: -38.728361, name: 'Exil' },
-    { lat: -3.6262487, lng: -38.7277364, name: 'Francesinha' }
+    { lat: -3.6262487, lng: -38.7277364, name: 'Casa da Francesinha' }
   ];
 
   var DINNERS = { '2026-12-18': 'Le Charme', '2026-12-19': 'Armadillo', '2026-12-20': 'La Sala' };
