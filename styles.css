@@ -46,7 +46,6 @@ p{margin:0 0 12px}
 .crew li{padding:16px 14px 18px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .crew li:nth-child(odd){padding-right:16px;border-right:1px solid var(--line)}
 .crew li:nth-child(even){padding-left:16px}
-.crew li:last-child:nth-child(odd){grid-column:1/-1;border-right:0}
 .crew .emoji{font-size:28px;line-height:1.15}
 .crew strong{font-size:20px;font-weight:600;color:var(--ocean)}
 .crew li span:last-child{font-size:15px;line-height:1.4;color:var(--muted)}
@@ -177,6 +176,7 @@ h3{font-weight:600;font-size:20px;margin:28px 0 8px;color:var(--ocean)}
 .footer summary{cursor:pointer;text-align:center;font-weight:600;color:var(--ink)}
 .sources{padding-left:18px;display:grid;gap:6px}
 
+@media (max-width:759px){.crew li:last-child:nth-child(odd){grid-column:1/-1;border-right:0}}
 @media (min-width:760px){
   .hero{padding-top:64px}
   .hero-grid{grid-template-columns:1.1fr .9fr;gap:40px}
