@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,32 +40,30 @@
     <figure class="screen" aria-hidden="true">
       <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice">
         <defs>
-          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8da"/><stop offset="1" stop-color="#e6f3f1"/></linearGradient>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13808a"/><stop offset="1" stop-color="#0d3b4f"/></linearGradient>
-          <pattern id="openings" width="80" height="80" patternUnits="userSpaceOnUse">
-            <circle cx="40" cy="40" r="29" fill="#000"/>
-          </pattern>
-          <pattern id="joints" width="80" height="80" patternUnits="userSpaceOnUse">
-            <path d="M0 0.5H80M0.5 0V80" stroke="#d3d6d2" stroke-width="1.5" fill="none"/>
-            <circle cx="40" cy="40" r="30.5" fill="none" stroke="#dfe2de" stroke-width="3"/>
-          </pattern>
-          <mask id="holes"><rect width="480" height="360" fill="#fff"/><rect width="480" height="360" fill="url(#openings)"/></mask>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8da"/><stop offset="1" stop-color="#eaf5f3"/></linearGradient>
         </defs>
-        <rect width="480" height="200" fill="url(#sky)"/>
-        <circle cx="300" cy="196" r="58" fill="#f2b630"/>
-        <rect y="196" width="480" height="164" fill="url(#sea)"/>
-        <rect y="196" width="480" height="2" fill="#fff" opacity=".7"/>
-        <rect width="480" height="360" fill="#f8f8f6" mask="url(#holes)"/>
-        <rect width="480" height="360" fill="url(#joints)"/>
+        <rect width="480" height="214" fill="url(#sky)"/>
+        <circle cx="318" cy="214" r="62" fill="#f2b630"/>
+        <rect y="214" width="480" height="48" fill="#13808a"/>
+        <rect y="262" width="480" height="48" fill="#0f5f70"/>
+        <rect y="310" width="480" height="50" fill="#0d3b4f"/>
+        <rect y="213" width="480" height="2" fill="#fff" opacity=".8"/>
+        <g fill="#f2b630" opacity=".75">
+          <rect x="276" y="226" width="84" height="4" rx="2"/>
+          <rect x="290" y="242" width="56" height="4" rx="2"/>
+          <rect x="302" y="276" width="32" height="4" rx="2"/>
+        </g>
+        <path d="M112 58 L146 74 L128 108 L96 88 Z" fill="#0d3b4f"/>
+        <path d="M128 108 C 150 150, 120 170, 160 214" stroke="#0d3b4f" stroke-width="1.5" fill="none"/>
       </svg>
     </figure>
   </div>
   <ul class="crew" aria-label="The crew">
-      <li><span class="emoji" aria-hidden="true">❤️</span><strong>Jen</strong><span>Double-boarded: EM and addiction medicine.</span></li>
-      <li><span class="emoji" aria-hidden="true">🧑‍🚀</span><strong>Rob</strong><span>ECMO doc. The astronaut of EM and critical care.</span></li>
-      <li><span class="emoji" aria-hidden="true">🏆</span><strong>Ted</strong><span>The Best of Us. EM firefighter: goes wherever the country needs him most.</span></li>
-      <li><span class="emoji" aria-hidden="true">🪁</span><strong>Kelly</strong><span>Kite boss. Ask her where to launch.</span></li>
-      <li><span class="emoji" aria-hidden="true">🐐</span><strong>Brandon</strong><span>Breakfast chef. Sautéed bananas, scrambled eggs, lattes upstairs.</span></li>
+      <li><span class="emoji" aria-hidden="true">❤️</span><strong>Jen</strong><span>The heart of this crew.</span></li>
+      <li><span class="emoji" aria-hidden="true">🧑‍🚀</span><strong>Rob</strong><span>Our astronaut.</span></li>
+      <li><span class="emoji" aria-hidden="true">🏆</span><strong>Ted</strong><span>The Best of Us.</span></li>
+      <li><span class="emoji" aria-hidden="true">🪁</span><strong>Kelly</strong><span>Kite boss.</span></li>
+      <li><span class="emoji" aria-hidden="true">🐐</span><strong>Brandon</strong><span>Breakfast chef.</span></li>
     </ul>
 </header>
 
@@ -349,6 +347,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

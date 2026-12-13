@@ -1,7 +1,7 @@
 /* Offline copy of the page for the airport, where data may not work yet.
    Pages: network first, cache as fallback. Forecast and map tiles are not cached here. */
-var CACHE = 'cumbuco-v6';
-var SHELL = ['./', './index.html', './styles.css?v=6', './app.js?v=6', './manifest.webmanifest',
+var CACHE = 'cumbuco-v7';
+var SHELL = ['./', './index.html', './styles.css?v=7', './app.js?v=7', './manifest.webmanifest',
   './assets/icon.svg', './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', function (e) {
