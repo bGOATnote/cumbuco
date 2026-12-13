@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cumbuco Crew · December 2026</title>
+<meta name="description" content="Jen, Rob, Ted, Kelly and Brandon in Cumbuco: arrival, rides, wind, dinners and help.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b3a53">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Sections">
+    <a href="#arrive">Arrive</a>
+    <a href="#ride">Ride</a>
+    <a href="#wind">Wind</a>
+    <a href="#dinners">Dinners</a>
+    <a href="#help" class="nav-help">Help</a>
+    <a href="#home">Home</a>
+    <a href="#facts">Facts</a>
+  </nav>
+  <div class="hero-inner">
+    <p class="kicker">Cumbuco, Ceará · December 2026</p>
+    <h1>Welcome, Jen, Rob&nbsp;&amp;&nbsp;Ted.</h1>
+    <p class="lede">Getting here, the wind, dinners, and who to call. All in one place.</p>
+    <p class="status" id="status" role="status">Arriving Tuesday, Dec 15</p>
+    <ul class="crew" aria-label="The crew">
+      <li><span class="emoji" aria-hidden="true">❤️</span><strong>Jen</strong><span>Booked within the hour. Takes Dent recommendations very seriously.</span></li>
+      <li><span class="emoji" aria-hidden="true">🧑‍🚀</span><strong>Rob</strong><span>Height noted. Single bed, per Jen.</span></li>
+      <li><span class="emoji" aria-hidden="true">🏆</span><strong>Ted</strong><span>The Best of Us. Top of the class, top of the RVU board.</span></li>
+      <li><span class="emoji" aria-hidden="true">🪁</span><strong>Kelly</strong><span>Kite boss. Ask her where to launch.</span></li>
+      <li><span class="emoji" aria-hidden="true">🐐</span><strong>Brandon</strong><span>Breakfast chef. Sautéed bananas, scrambled eggs, lattes upstairs.</span></li>
+    </ul>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,64 C240,112 480,16 720,48 C960,80 1200,112 1440,56 L1440,120 L0,120 Z" fill="#e9f5f3" opacity=".55"/>
+    <path d="M0,88 C260,48 520,120 780,84 C1040,48 1260,72 1440,96 L1440,120 L0,120 Z" fill="#f6fbfa"/>
+  </svg>
+</header>
+
+<main id="main">
+
+  <section class="week" aria-labelledby="week-h">
+    <h2 id="week-h" class="sr-only">The week</h2>
+    <ol class="timeline" id="timeline">
+      <li data-date="2026-12-15"><span class="day">Tue 15</span><span class="what">Land at FOR, Uber Black to Cumbuco</span></li>
+      <li data-date="2026-12-16"><span class="day">Wed 16</span><span class="what">Beach and wind. Kiting seldom starts before 10.</span></li>
+      <li data-date="2026-12-17"><span class="day">Thu 17</span><span class="what">Beach and wind</span></li>
+      <li data-date="2026-12-18"><span class="day">Fri 18</span><span class="what">Dinner: Le Charme</span></li>
+      <li data-date="2026-12-19"><span class="day">Sat 19</span><span class="what">Dinner: Armadillo</span></li>
+      <li data-date="2026-12-20"><span class="day">Sun 20</span><span class="what">Dinner: La Sala. Rob flies out first. 🧑‍🚀💔</span></li>
+    </ol>
+  </section>
+
+  <!-- ARRIVE -->
+  <section id="arrive" aria-labelledby="arrive-h">
+    <p class="eyebrow">Tuesday, Dec 15</p>
+    <h2 id="arrive-h">Landing at Fortaleza (FOR)</h2>
+    <p class="intro">One terminal for all flights. Baggage claim and the arrivals hall are on <strong>Level 1</strong>. Uber pickup is on the Level 1 curb at <strong>Gate 6</strong>.</p>
+
+    <figure class="schematic">
+      <svg viewBox="0 0 360 700" role="img" aria-labelledby="sch-t sch-d">
+        <title id="sch-t">Fortaleza airport arrival route</title>
+        <desc id="sch-d">From your gate, follow Desembarque signs to baggage claim on Level 1. International arrivals pass passport control before the belts and customs after. Exit into the arrivals hall. Taxis are at Door 4. Uber pickup is on the Level 1 curb at Gate 6.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b3a53"/></marker>
+        </defs>
+        <!-- level band -->
+        <rect x="6" y="96" width="348" height="598" rx="18" fill="#e9f5f3"/>
+        <text x="20" y="122" class="lvl">LEVEL 1 · ARRIVALS</text>
+
+        <!-- gate -->
+        <rect x="80" y="10" width="200" height="56" rx="12" fill="#0b3a53"/>
+        <text x="180" y="35" class="w b" text-anchor="middle">Your gate</text>
+        <text x="180" y="54" class="w s" text-anchor="middle">Follow “Desembarque”</text>
+        <line x1="180" y1="66" x2="180" y2="134" class="flow" marker-end="url(#arr)"/>
+
+        <!-- immigration (intl) -->
+        <rect x="36" y="140" width="288" height="58" rx="12" class="intl"/>
+        <text x="180" y="164" class="b" text-anchor="middle">Passport control</text>
+        <text x="180" y="184" class="s" text-anchor="middle">Polícia Federal · international flights only</text>
+        <line x1="180" y1="198" x2="180" y2="226" class="flow" marker-end="url(#arr)"/>
+
+        <!-- belts -->
+        <rect x="40" y="232" width="280" height="96" rx="14" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+        <text x="180" y="258" class="b" text-anchor="middle">Baggage claim</text>
+        <text x="180" y="277" class="s" text-anchor="middle">“Restituição de bagagem”</text>
+        <text x="180" y="295" class="s" text-anchor="middle">Screens list your flight’s belt (“esteira”)</text>
+        <g class="belts" aria-hidden="true">
+          <rect x="74" y="306" width="60" height="10" rx="5"/><rect x="150" y="306" width="60" height="10" rx="5"/><rect x="226" y="306" width="60" height="10" rx="5"/>
+        </g>
+        <!-- missing bag side note -->
+        <rect x="40" y="338" width="280" height="50" rx="12" fill="#fff4ec" stroke="#e4572e" stroke-dasharray="5 4"/>
+        <text x="180" y="359" class="b coral" text-anchor="middle">Bag missing? Report it here,</text>
+        <text x="180" y="377" class="s coral" text-anchor="middle">at your airline’s baggage desk, before you exit</text>
+        <line x1="180" y1="388" x2="180" y2="414" class="flow" marker-end="url(#arr)"/>
+
+        <!-- customs (intl) -->
+        <rect x="36" y="420" width="288" height="58" rx="12" class="intl"/>
+        <text x="180" y="444" class="b" text-anchor="middle">Customs</text>
+        <text x="180" y="464" class="s" text-anchor="middle">Receita Federal · international flights only</text>
+        <line x1="180" y1="478" x2="180" y2="506" class="flow" marker-end="url(#arr)"/>
+
+        <!-- hall -->
+        <rect x="24" y="512" width="312" height="72" rx="14" fill="#0e7c86"/>
+        <text x="180" y="540" class="w b" text-anchor="middle">Arrivals hall</text>
+        <text x="180" y="560" class="w s" text-anchor="middle">Skip ride offers inside. Use the app.</text>
+        <line x1="104" y1="584" x2="104" y2="612" class="flow" marker-end="url(#arr)"/>
+        <line x1="256" y1="584" x2="256" y2="612" class="flow" marker-end="url(#arr)"/>
+
+        <!-- exits -->
+        <rect x="24" y="618" width="150" height="64" rx="12" fill="#fff" stroke="#9db8c0"/>
+        <text x="99" y="643" class="b" text-anchor="middle">Door 4</text>
+        <text x="99" y="663" class="s" text-anchor="middle">Taxi rank (Coopaero)</text>
+        <rect x="186" y="618" width="150" height="64" rx="12" fill="#ffd166" stroke="#0b3a53" stroke-width="2"/>
+        <text x="261" y="643" class="b" text-anchor="middle">Gate 6 ★</text>
+        <text x="261" y="663" class="s" text-anchor="middle">Uber pickup curb</text>
+      </svg>
+      <figcaption>Schematic, not to scale. Dashed boxes apply only if your last flight was international. If you connected in São Paulo, Rio or another Brazilian city, you already cleared both there.</figcaption>
+    </figure>
+
+    <div class="map" id="airport-map" role="region" aria-label="Map of Fortaleza airport terminal"></div>
+    <p class="map-links"><a id="airport-gmaps" target="_blank" rel="noopener">Open the terminal in Google Maps</a></p>
+
+    <h3>Your bags</h3>
+    <ol class="steps">
+      <li><strong>Find your belt.</strong> Screens in baggage claim match each flight to a belt (“esteira”). Carts are there.</li>
+      <li><strong>Bag missing or damaged?</strong> Stay in the claim area and go to your airline’s baggage desk. File the report there (“RIB”) before you exit, and keep the file number. Give the home address below and a WhatsApp number.</li>
+      <li><strong>Know the clock.</strong> Under Brazil’s ANAC rules the airline has <strong>7 days</strong> (domestic flight) or <strong>21 days</strong> (international) to deliver the bag to your address. When you are away from home, it must also reimburse essentials you buy in the meantime. Keep receipts.</li>
+      <li><strong>Before you fly:</strong> an AirTag in each checked bag, and a photo of every bag tag.</li>
+      <li><strong>International arrival only:</strong> customs is after the belts. Nothing to declare? Take the “Nada a declarar” lane.</li>
+    </ol>
+  </section>
+
+  <!-- RIDE -->
+  <section id="ride" aria-labelledby="ride-h">
+    <p class="eyebrow">Airport → Cumbuco</p>
+    <h2 id="ride-h">Uber Black to the condo</h2>
+
+    <div class="address-card">
+      <p class="label">Address Uber uses</p>
+      <p class="address" id="uber-address">R. Olinto Feitosa Costa, 32 - Praia de Cumbuco, Caucaia - CE, 61619-210, Brazil</p>
+      <p class="pt">Show the driver: <span lang="pt-BR">“Condomínio Penthouse Cumbuco, ao lado do Kitecabana.”</span><br><span class="muted">Penthouse Cumbuco building, next to Kitecabana.</span></p>
+      <div class="btns">
+        <button type="button" class="btn" id="copy-address">Copy address</button>
+        <a class="btn btn-primary" id="uber-home" target="_blank" rel="noopener">Open in Uber</a>
+        <a class="btn" id="gmaps-home" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+
+    <h3>Book it before you fly</h3>
+    <p>Uber Black came to Fortaleza through <strong>Uber Reserve</strong> (scheduled rides), so schedule it.</p>
+    <ol class="steps">
+      <li>In Uber, tap the <strong>clock</strong> next to “Where to?” to schedule.</li>
+      <li>Pickup: <strong>Fortaleza Airport (FOR)</strong>. Add your <strong>flight number</strong> so a delay doesn’t strand you.</li>
+      <li>Destination: paste the address above.</li>
+      <li>Choose <strong>Black</strong>, set the time, confirm. Black lets you ask for help with luggage.</li>
+      <li>After landing, collect your bags and walk to <strong>Gate 6, Level 1 curb</strong>. The app shows your driver and plate. Match both before you get in.</li>
+    </ol>
+    <div class="note">
+      <p><strong>Three people, big bags?</strong> Black cars here are mostly sedans and compact SUVs (Corolla, Renegade, Kicks, Creta). If the bags won’t fit, book two cars; one Uber account can request up to three rides at once.</p>
+      <p><strong>Black not showing?</strong> Pick <strong>Comfort</strong> and request it once you reach the Gate 6 curb.</p>
+      <p><strong>How long:</strong> about an hour. Brandon’s ride on Dec 10 took 68 minutes in evening traffic.</p>
+      <p><strong>Text Brandon when you land.</strong> <a class="wa" data-wa="13363378532" target="_blank" rel="noopener">WhatsApp Brandon</a></p>
+    </div>
+  </section>
+
+  <!-- WIND -->
+  <section id="wind" aria-labelledby="wind-h">
+    <p class="eyebrow">Live forecast · Cumbuco beach</p>
+    <h2 id="wind-h">Daily wind</h2>
+    <p class="intro">Knots, 6 am to 6 pm. It updates every time you open this page.</p>
+    <div class="legend" aria-label="Wind legend">
+      <span class="chip w0">&lt;12 light</span>
+      <span class="chip w1">12–16 big kite / foil</span>
+      <span class="chip w2">16–22 good</span>
+      <span class="chip w3">22–28 strong</span>
+      <span class="chip w4">28+ very strong</span>
+    </div>
+    <div id="forecast" class="forecast" aria-live="polite">
+      <p class="loading">Loading the forecast…</p>
+    </div>
+    <p class="fine" id="forecast-meta"></p>
+    <p class="fine">Global models smooth over the thermal boost from the dunes, so compare with the live Cumbuco Beach station: <a href="https://www.windfinder.com/report/cumbuco_beach" target="_blank" rel="noopener">Windfinder live</a> · <a href="https://www.windfinder.com/forecast/cumbuco_beach" target="_blank" rel="noopener">Windfinder forecast</a> · <a href="https://www.windy.com/-3.627/-38.724?wind,-3.627,-38.724,11" target="_blank" rel="noopener">Windy</a>.</p>
+  </section>
+
+  <!-- DINNERS -->
+  <section id="dinners" aria-labelledby="dinners-h">
+    <p class="eyebrow">Fri · Sat · Sun</p>
+    <h2 id="dinners-h">Dinners</h2>
+    <p class="intro">All three are in the village, about an 8-minute walk from home, or a short Uber.</p>
+    <div class="cards">
+      <article class="card" data-date="2026-12-18">
+        <p class="when">Friday, Dec 18</p>
+        <h3>Le Charme</h3>
+        <p class="addr">R. Alm. Soares Dutra, 93, Cumbuco</p>
+        <p class="links"><a class="wa" data-wa="5585992646580" target="_blank" rel="noopener">WhatsApp +55 85 99264-6580</a> · <a data-maps="Le Charme Cumbuco, R. Alm. Soares Dutra, 93, Caucaia - CE" target="_blank" rel="noopener">Map</a></p>
+      </article>
+      <article class="card" data-date="2026-12-19">
+        <p class="when">Saturday, Dec 19</p>
+        <h3>Armadillo Burgers &amp; Grill</h3>
+        <p>Burgers, cocktails and live music. Check the bill before you pay.</p>
+        <p class="addr">R. Alm. Saldanha da Gama, 48, Cumbuco</p>
+        <p class="links"><a class="wa" data-wa="5585987505533" target="_blank" rel="noopener">WhatsApp +55 85 98750-5533</a> · <a data-maps="Armadillo Burgers & Grill, R. Alm. Saldanha da Gama, 48, Cumbuco, Caucaia - CE" target="_blank" rel="noopener">Map</a></p>
+      </article>
+      <article class="card" data-date="2026-12-20">
+        <p class="when">Sunday, Dec 20</p>
+        <h3>La Sala Cumbuco</h3>
+        <p>The send-off dinner. Sadly, Rob flies out before it. 🧑‍🚀💔</p>
+        <p class="addr">R. Alm. Pedro de Frontim, 355, Cumbuco · opens 6 pm</p>
+        <p class="links"><a class="wa" data-wa="5585981900055" target="_blank" rel="noopener">WhatsApp +55 85 98190-0055</a> · <a data-maps="La Sala Cumbuco, R. Alm. Pedro de Frontim, 355, Caucaia - CE" target="_blank" rel="noopener">Map</a></p>
+      </article>
+    </div>
+    <div class="map" id="village-map" role="region" aria-label="Map of Cumbuco village with home and the three restaurants"></div>
+  </section>
+
+  <!-- HELP -->
+  <section id="help" class="help" aria-labelledby="help-h">
+    <p class="eyebrow">Emergency</p>
+    <h2 id="help-h">If something goes wrong</h2>
+    <div class="alert">
+      <p class="alert-title">Serious injury? Don’t wait for an ambulance.</p>
+      <p>Brandon has watched SAMU take an hour to arrive. An Uber straight to the trauma center is often faster.</p>
+      <div class="btns">
+        <a class="btn btn-danger" id="uber-ijf" target="_blank" rel="noopener">Uber to IJF trauma center</a>
+        <a class="btn btn-light" data-maps="Instituto Doutor José Frota, Rua Barão do Rio Branco, 1816, Centro, Fortaleza - CE" target="_blank" rel="noopener">Directions</a>
+      </div>
+      <p class="small">About 25 km as the crow flies, through Fortaleza traffic. Plan on 45–70 minutes.</p>
+    </div>
+
+    <div class="dial">
+      <a href="tel:192" class="dial-btn"><span>192</span>SAMU ambulance</a>
+      <a href="tel:193" class="dial-btn"><span>193</span>Fire &amp; sea rescue</a>
+      <a href="tel:190" class="dial-btn"><span>190</span>Police</a>
+    </div>
+
+    <h3>Where to go</h3>
+    <div class="table-wrap">
+      <table class="where">
+        <thead><tr><th scope="col">Problem</th><th scope="col">Hospital</th></tr></thead>
+        <tbody>
+          <tr><td>Major trauma, burns, poisoning</td><td><a data-maps="Instituto Doutor José Frota, Rua Barão do Rio Branco, 1816, Centro, Fortaleza - CE" target="_blank" rel="noopener"><strong>IJF</strong> (Instituto Dr. José Frota)</a><br><span class="muted">Rua Barão do Rio Branco, 1816, Centro. The state’s largest trauma hospital. Public, 24 h.</span></td></tr>
+          <tr><td>Stroke</td><td><a data-maps="Hospital Geral de Fortaleza, Rua Ávila Goulart, 900, Papicu, Fortaleza - CE" target="_blank" rel="noopener"><strong>HGF</strong> (Hospital Geral de Fortaleza)</a><br><span class="muted">Rua Ávila Goulart, 900, Papicu. Fortaleza’s stroke reference center, with thrombectomy. Public.</span></td></tr>
+          <tr><td>Heart or lung</td><td><a data-maps="Hospital de Messejana Dr. Carlos Alberto Studart Gomes, Av. Frei Cirilo, 3480, Fortaleza - CE" target="_blank" rel="noopener"><strong>Hospital de Messejana</strong></a><br><span class="muted">Av. Frei Cirilo, 3480. The state’s heart and lung emergency hospital. Public.</span></td></tr>
+          <tr><td>Everything else, with travel insurance</td><td><a data-maps="Hospital São Carlos, Av. Pontes Vieira, 2531, Dionísio Torres, Fortaleza - CE" target="_blank" rel="noopener"><strong>Hospital São Carlos</strong> (Rede D’Or)</a><br><span class="muted">Av. Pontes Vieira, 2531, Dionísio Torres. Private, 24 h adult emergency.</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Brazil’s public (SUS) hospitals treat everyone, visitors included, at no charge.</p>
+
+    <h3>People to call</h3>
+    <ul class="contacts">
+      <li><strong>Brandon</strong> <span class="muted">(EM physician, upstairs)</span><br><a class="wa" data-wa="13363378532" target="_blank" rel="noopener">WhatsApp +1 336-337-8532</a></li>
+      <li><strong>Weidda</strong> <span class="muted">(property manager, Manzon)</span><br><a class="wa" data-wa="5585998555173" target="_blank" rel="noopener">WhatsApp +55 85 99855-5173</a> · <a href="mailto:weidda_thum@hotmail.com">weidda_thum@hotmail.com</a></li>
+      <li><strong>U.S. Consulate Recife</strong> <span class="muted">(covers Ceará)</span><br><a href="tel:+558140420050">+55 81 4042-0050</a> · after hours <a href="tel:+558134163050">+55 81 3416-3050</a> · <a href="mailto:RecifeACS@state.gov">RecifeACS@state.gov</a><br><span class="muted">U.S. Consular Agency in Fortaleza: <a href="mailto:fortalezaacs@state.gov">fortalezaacs@state.gov</a></span></li>
+    </ul>
+  </section>
+
+  <!-- HOME -->
+  <section id="home" aria-labelledby="home-h">
+    <p class="eyebrow">Home base</p>
+    <h2 id="home-h">Your place</h2>
+    <ul class="plain">
+      <li>Your Airbnb is in our building, right on the beach. We’re upstairs: lattes, caipirinhas, breakfast.</li>
+      <li>Next door, Kitecabana has coconut water and live music under the palms, plus the kite school.</li>
+      <li>The village center is a 10-minute beach walk, or an Uber for about $3.50.</li>
+      <li>Anything wrong with the apartment (keys, Wi-Fi, AC, water): message <strong>Weidda</strong> with <strong>Manzon</strong>, the property manager. <a class="wa" data-wa="5585998555173" target="_blank" rel="noopener">WhatsApp Weidda</a> · <a href="mailto:weidda_thum@hotmail.com">Email</a></li>
+    </ul>
+  </section>
+
+  <!-- FACTS -->
+  <section id="facts" aria-labelledby="facts-h">
+    <p class="eyebrow">Fun facts</p>
+    <h2 id="facts-h">About Cumbuco</h2>
+    <ol class="facts" id="facts-list">
+      <li><strong>The name.</strong> “Cumbuco” likely comes from <em>cumbuca</em>, a gourd bowl used in the kitchen.</li>
+      <li><strong>Small village.</strong> About 1,600 people live here, in a fishing village with dunes on one side and the Atlantic on the other.</li>
+      <li><strong>World records.</strong> Cumbuco’s kite gatherings have entered the Guinness book three times. The first, in 2019, counted 596 kites.</li>
+      <li><strong>77,000 km.</strong> At the 2023 Kiteparade, more than 600 riders from over 30 countries logged 77,000 km sailed, a world record.</li>
+      <li><strong>Blue Flag.</strong> Cumbuco was the first beach in Ceará to earn the international Blue Flag eco-label (2022–23 season).</li>
+      <li><strong>Why the wind.</strong> Southeast trade winds blow steadily from July to January, and the dunes behind the village heat up and boost them.</li>
+      <li><strong>Local legend.</strong> Carlos Mário “Bebê” grew up in the fishing village of Cauípe next door. By 26 he was a five-time kitesurf world champion.</li>
+      <li><strong>Jangadas.</strong> Fishermen still bring the day’s catch in on these wooden sail rafts.</li>
+      <li><strong>“Com emoção ou sem emoção?”</strong> Every dune-buggy driver asks: with thrills or without? Choose carefully.</li>
+      <li><strong>Dry season.</strong> From June to December it hardly rains.</li>
+      <li id="fact-sun"><strong>Equator light.</strong> At 3.6° south, sunrise and sunset barely move all year. The sun is down by about 5:30 pm.</li>
+    </ol>
+  </section>
+
+  <!-- GOOD TO KNOW -->
+  <section id="good" aria-labelledby="good-h">
+    <h2 id="good-h">Good to know</h2>
+    <ul class="plain">
+      <li><strong>Time:</strong> Fortaleza is UTC−3 all year, with no daylight saving. In December that is 2 hours ahead of New York, 4 ahead of Denver and 5 ahead of California.</li>
+      <li><strong>Power:</strong> 220 V outlets. Check that your chargers say 100–240 V.</li>
+      <li><strong>Restaurants</strong> usually add a 10% service charge (“serviço”) to the bill.</li>
+      <li><strong>Sun:</strong> near the equator the UV is strong. The forecast shows each day’s UV index.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Made with love by Brandon &amp; Kelly. 🐐🪁</p>
+  <details>
+    <summary>Sources</summary>
+    <ul class="sources">
+      <li>Uber pickup at Gate 6, Level 1 curb; Coopaero taxis: <a href="https://fortaleza-airport.com.br/en/travel/passenger-guide" target="_blank" rel="noopener">Fortaleza Airport passenger guide</a></li>
+      <li>Terminal levels: <a href="https://www.melhoresdestinos.com.br/aeroporto-fortaleza.html" target="_blank" rel="noopener">Melhores Destinos</a>, <a href="https://airporttransportation.com/fortaleza-airport-transportation" target="_blank" rel="noopener">AirportTransportation.com</a>; taxi rank at Door 4: <a href="https://www.welcomepickups.com/fortaleza/taxi/" target="_blank" rel="noopener">Welcome Pickups</a></li>
+      <li>Baggage deadlines: <a href="https://www.gov.br/anac/pt-br/centrais-de-conteudo/publicacoes/publicacoes-arquivos/Chegandoaodestino.pdf" target="_blank" rel="noopener">ANAC, “Chegando ao destino”</a> (Resolution 400, art. 32)</li>
+      <li>Uber Black via Uber Reserve in Fortaleza, car models: <a href="https://www.uber.com/pt-BR/newsroom/uber-black-em-novas-cidades" target="_blank" rel="noopener">Uber Newsroom</a>, <a href="https://nossomeio.com.br/uber-black-chega-em-fortaleza/" target="_blank" rel="noopener">Nosso Meio</a>; up to three rides at once: <a href="https://www.uber.com/global/pt-br/r/airports/for/" target="_blank" rel="noopener">Uber FOR page</a></li>
+      <li>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Maps: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</li>
+      <li>IJF: <a href="https://mais.opovo.com.br/jornal/cidades/2026/02/19/quedas-tem-mais-que-o-dobro-de-atendimentos-no-ijf-que-acidentes-com-moto-em-2025.html" target="_blank" rel="noopener">O Povo</a>, <a href="https://diariodonordeste.verdesmares.com.br/ceara/maior-hospital-de-trauma-do-ce-atende-media-de-19-mulheres-vitimas-de-violencia-domestica-por-mes-1.3775693" target="_blank" rel="noopener">Diário do Nordeste</a>; HGF stroke: <a href="https://www.saude.ce.gov.br/2024/10/31/rede-sesa-unidades-de-avc-no-interior-do-ceara-oferecem-atendimento-especializado-a-populacao/" target="_blank" rel="noopener">Sesa Ceará</a>; Messejana: <a href="https://www.gov.br/en/state-services/servico_estadual?id=20941" target="_blank" rel="noopener">gov.br</a>; São Carlos: <a href="https://www.rededorsaoluiz.com.br/hospital/sao-carlos/emergencias" target="_blank" rel="noopener">Rede D’Or</a></li>
+      <li>U.S. Consulate Recife phones: <a href="https://www.osac.gov/Content/Report/51bb5dc6-31b7-4116-9968-2a06cd2c3562" target="_blank" rel="noopener">OSAC, May 2026</a>; Fortaleza agency: <a href="https://www.osac.gov/Content/Report/d507a19b-1bef-4ec4-ae3f-2a7ef7d72f13" target="_blank" rel="noopener">OSAC</a></li>
+      <li>Facts: <a href="https://en.wikipedia.org/wiki/Cumbuco" target="_blank" rel="noopener">Wikipedia</a>, <a href="https://www.portalsaofrancisco.com.br/turismo/cumbuco" target="_blank" rel="noopener">Portal São Francisco</a>, <a href="https://www.canalrural.com.br/alem-do-agro/2026/09/25/a-cidade-cearense-que-entrou-tres-vezes-para-o-guinness-gracas-aos-ventos-de-uma-unica-praia/" target="_blank" rel="noopener">Canal Rural</a>, <a href="https://www.portalin.com.br/notas/praia-do-cumbuco-bate-novo-recorde-mundial-de-kitesurf-com-a-kiteparade/" target="_blank" rel="noopener">Portal IN</a>, <a href="https://www.opovo.com.br/vidaearte/guia-vidaearte/2024/08/21/esportes-ao-vento-do-ceara-conheca-a-historia-de-atletas.html" target="_blank" rel="noopener">O Povo</a>, <a href="https://www.guiadasemana.com.br/fortaleza/turismo/estabelecimento/praia-do-cumbuco" target="_blank" rel="noopener">Guia da Semana</a></li>
+    </ul>
+  </details>
+  <p class="fine"><a href="#top">Back to top</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
