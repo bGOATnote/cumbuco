@@ -65,6 +65,8 @@ def wire(page, api_ok=True):
         route.fulfill(path=path)
     page.route('**/cdn.jsdelivr.net/npm/leaflet@1.9.4/**', leaflet)
     page.route('**/tile.openstreetmap.org/**', lambda r: r.fulfill(body=PNG_1x1, content_type='image/png'))
+    page.route('**/fonts.googleapis.com/**', lambda r: r.fulfill(body='', content_type='text/css'))
+    page.route('**/fonts.gstatic.com/**', lambda r: r.abort())
     if api_ok:
         page.route('**/api.open-meteo.com/**', lambda r: r.fulfill(json=weather_fixture(), headers={'access-control-allow-origin': '*'}))
         page.route('**/marine-api.open-meteo.com/**', lambda r: r.fulfill(json=marine_fixture(), headers={'access-control-allow-origin': '*'}))
@@ -170,6 +172,7 @@ def main():
         page = ctx.new_page(); errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('**/cdn.jsdelivr.net/**', lambda r: r.abort())
+        page.route('**/fonts.googleapis.com/**', lambda r: r.abort())
         page.route('**/open-meteo.com/**', lambda r: r.abort())
         page.goto(base + '?today=2026-12-20', wait_until='load'); page.wait_for_timeout(800)
         check('Can’t reach the forecast' in page.locator('#forecast').inner_text(), 'clear message when forecast is unreachable')

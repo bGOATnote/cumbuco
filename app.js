@@ -112,12 +112,12 @@
     var d0 = dayNum(TRIP.start), dt = dayNum(t);
     if (dt < d0) {
       var n = d0 - dt;
-      status.textContent = 'Arriving Tuesday, Dec 15 · ' + (n === 1 ? 'tomorrow!' : n + ' days to go');
+      status.textContent = 'Arriving Tuesday, Dec 15. ' + (n === 1 ? 'Tomorrow!' : n + ' days to go.');
     } else if (t === TRIP.start) {
       status.textContent = 'Arrival day! Text Brandon when you land.';
     } else if (dt <= dayNum('2026-12-20')) {
       var dinner = DINNERS[t];
-      status.textContent = 'Day ' + (dt - d0 + 1) + ' in Cumbuco' + (DAYPLANS[t] ? ' · ' + DAYPLANS[t] : '') + (dinner ? ' · Tonight: ' + dinner : '');
+      status.textContent = 'Day ' + (dt - d0 + 1) + ' in Cumbuco' + (DAYPLANS[t] ? '. ' + DAYPLANS[t] : '') + (dinner ? '. Tonight: ' + dinner : '');
     } else {
       status.textContent = 'Thanks for coming. Come back soon. 🌊';
     }
@@ -256,7 +256,7 @@
         '<div class="day-main">' +
           '<div class="big">' + Math.round(peak) + ' <small>kn</small></div>' +
           '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(' + ((dir + 180) % 360) + 'deg)"><path d="M12 2 L19 20 L12 16 L5 20 Z"/></svg>' +
-          '<div><div class="verdict">' + esc(VERDICT[b]) + '</div><div class="muted" style="font-size:14px">From ' + compass(dir) + ' · ' + esc(bestTxt) + '</div></div>' +
+          '<div><div class="verdict">' + esc(VERDICT[b]) + '</div><div class="muted" style="font-size:14px">From ' + compass(dir) + '. ' + esc(bestTxt) + '</div></div>' +
         '</div>' +
         '<div class="bars" role="img" aria-label="Hourly wind from 6 am to 6 pm, peak ' + Math.round(peak) + ' knots">' + bars + '</div>' +
         '<div class="hours" aria-hidden="true">' + hours + '</div>' +

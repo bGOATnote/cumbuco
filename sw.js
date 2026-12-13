@@ -1,7 +1,7 @@
 /* Offline copy of the page for the airport, where data may not work yet.
    Pages: network first, cache as fallback. Forecast and map tiles are not cached here. */
-var CACHE = 'cumbuco-v3';
-var SHELL = ['./', './index.html', './styles.css?v=3', './app.js?v=3', './manifest.webmanifest',
+var CACHE = 'cumbuco-v4';
+var SHELL = ['./', './index.html', './styles.css?v=4', './app.js?v=4', './manifest.webmanifest',
   './assets/icon.svg', './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -17,7 +17,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;          // forecast, tiles, CDN: browser handles them
-  e.respondWith(fetch(req).then(function (res) {
+  var net = req.mode === 'navigate' ? fetch(req.url, { cache: 'no-cache', credentials: 'same-origin', redirect: 'manual' }) : fetch(req);
+  e.respondWith(net.then(function (res) {
     if (res && res.ok && res.type === 'basic') {
       var copy = res.clone();
       caches.open(CACHE).then(function (c) { c.put(req, copy); });

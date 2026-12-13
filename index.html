@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cumbuco Crew · December 2026</title>
+<title>Cumbuco, December 2026</title>
 <meta name="description" content="Jen, Rob, Ted, Kelly and Brandon in Cumbuco: arrival, rides, wind, dinners and help.">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0b3a53">
+<meta name="theme-color" content="#f4f5f3">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,24 +29,44 @@
   <a href="#facts">Facts</a>
 </nav>
 <header class="hero" id="top">
-  <div class="hero-inner">
-    <p class="kicker">Cumbuco, Ceará · December 2026</p>
-    <h1>Welcome, Jen, Rob&nbsp;&amp;&nbsp;Ted.</h1>
-    <p class="lede">Thank you for making the trip. We’re grateful you’re all coming.</p>
-    <p class="sign">Brandon &amp; Kelly</p>
-    <p class="status" id="status" role="status">Arriving Tuesday, Dec 15</p>
-    <ul class="crew" aria-label="The crew">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <p class="kicker">Cumbuco, Ceará. December 2026</p>
+      <h1>Welcome, Jen, Rob and Ted.</h1>
+      <p class="lede">Thank you for making the trip. We’re grateful you’re all coming.</p>
+      <p class="sign">Brandon and Kelly</p>
+      <p class="status" id="status" role="status">Arriving Tuesday, Dec 15</p>
+    </div>
+    <figure class="screen" aria-hidden="true">
+      <svg viewBox="0 0 480 360" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9d8da"/><stop offset="1" stop-color="#e6f3f1"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#13808a"/><stop offset="1" stop-color="#0d3b4f"/></linearGradient>
+          <pattern id="openings" width="80" height="80" patternUnits="userSpaceOnUse">
+            <circle cx="40" cy="40" r="29" fill="#000"/>
+          </pattern>
+          <pattern id="joints" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M0 0.5H80M0.5 0V80" stroke="#d3d6d2" stroke-width="1.5" fill="none"/>
+            <circle cx="40" cy="40" r="30.5" fill="none" stroke="#dfe2de" stroke-width="3"/>
+          </pattern>
+          <mask id="holes"><rect width="480" height="360" fill="#fff"/><rect width="480" height="360" fill="url(#openings)"/></mask>
+        </defs>
+        <rect width="480" height="200" fill="url(#sky)"/>
+        <circle cx="300" cy="196" r="58" fill="#f2b630"/>
+        <rect y="196" width="480" height="164" fill="url(#sea)"/>
+        <rect y="196" width="480" height="2" fill="#fff" opacity=".7"/>
+        <rect width="480" height="360" fill="#f8f8f6" mask="url(#holes)"/>
+        <rect width="480" height="360" fill="url(#joints)"/>
+      </svg>
+    </figure>
+  </div>
+  <ul class="crew" aria-label="The crew">
       <li><span class="emoji" aria-hidden="true">❤️</span><strong>Jen</strong><span>Double-boarded: EM and addiction medicine.</span></li>
       <li><span class="emoji" aria-hidden="true">🧑‍🚀</span><strong>Rob</strong><span>ECMO doc. The astronaut of EM and critical care.</span></li>
       <li><span class="emoji" aria-hidden="true">🏆</span><strong>Ted</strong><span>The Best of Us. EM firefighter: goes wherever the country needs him most.</span></li>
       <li><span class="emoji" aria-hidden="true">🪁</span><strong>Kelly</strong><span>Kite boss. Ask her where to launch.</span></li>
       <li><span class="emoji" aria-hidden="true">🐐</span><strong>Brandon</strong><span>Breakfast chef. Sautéed bananas, scrambled eggs, lattes upstairs.</span></li>
     </ul>
-  </div>
-  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0,64 C240,112 480,16 720,48 C960,80 1200,112 1440,56 L1440,120 L0,120 Z" fill="#e9f5f3" opacity=".55"/>
-    <path d="M0,88 C260,48 520,120 780,84 C1040,48 1260,72 1440,96 L1440,120 L0,120 Z" fill="#f6fbfa"/>
-  </svg>
 </header>
 
 <main id="main">
@@ -62,7 +85,7 @@
 
   <!-- ARRIVE -->
   <section id="arrive" aria-labelledby="arrive-h">
-    <p class="eyebrow">Tuesday, Dec 15</p>
+    <p class="eyebrow">Tuesday, December 15</p>
     <h2 id="arrive-h">Landing at Fortaleza (FOR)</h2>
     <p class="intro">One terminal. Bags and arrivals on <strong>Level 1</strong>. Uber pickup: <strong>Door 6 (Porta 6)</strong>, Level 1 curb. Level 1 is one floor above check-in. Follow the app if it says otherwise.</p>
 
@@ -75,7 +98,7 @@
         </defs>
         <!-- level band -->
         <rect x="6" y="96" width="348" height="598" rx="18" fill="#e9f5f3"/>
-        <text x="20" y="122" class="lvl">LEVEL 1 · ARRIVALS</text>
+        <text x="20" y="122" class="lvl">Level 1, arrivals</text>
 
         <!-- gate -->
         <rect x="80" y="10" width="200" height="56" rx="12" fill="#0b3a53"/>
@@ -86,7 +109,7 @@
         <!-- immigration (intl) -->
         <rect x="36" y="140" width="288" height="58" rx="12" class="intl"/>
         <text x="180" y="164" class="b" text-anchor="middle">Passport control</text>
-        <text x="180" y="184" class="s" text-anchor="middle">Polícia Federal · international flights only</text>
+        <text x="180" y="184" class="s" text-anchor="middle">Polícia Federal, international only</text>
         <line x1="180" y1="198" x2="180" y2="226" class="flow" marker-end="url(#arr)"/>
 
         <!-- belts -->
@@ -106,7 +129,7 @@
         <!-- customs (intl) -->
         <rect x="36" y="420" width="288" height="58" rx="12" class="intl"/>
         <text x="180" y="444" class="b" text-anchor="middle">Customs</text>
-        <text x="180" y="464" class="s" text-anchor="middle">Receita Federal · international flights only</text>
+        <text x="180" y="464" class="s" text-anchor="middle">Receita Federal, international only</text>
         <line x1="180" y1="478" x2="180" y2="506" class="flow" marker-end="url(#arr)"/>
 
         <!-- hall -->
@@ -140,16 +163,15 @@
 
   <!-- RIDE -->
   <section id="ride" aria-labelledby="ride-h">
-    <p class="eyebrow">Airport → Cumbuco</p>
     <h2 id="ride-h">Uber Black to the condo</h2>
 
     <div class="address-card">
-      <p class="label">Address Uber uses</p>
+      <p class="label">The address Uber uses</p>
       <p class="address" id="uber-address">R. Olinto Feitosa Costa, 32 - Praia de Cumbuco, Caucaia - CE, 61619-210, Brazil</p>
       <p class="pt">Show the driver: <span lang="pt-BR">“Condomínio Penthouse Cumbuco, ao lado do Kitecabana.”</span><br><span class="muted">Penthouse Cumbuco building, next to Kitecabana.</span></p>
       <div class="btns">
         <button type="button" class="btn" id="copy-address">Copy address</button>
-        <a class="btn btn-primary" id="uber-home" href="https://m.uber.com/ul/?action=setPickup&amp;pickup[latitude]=-3.7787914&amp;pickup[longitude]=-38.540554&amp;pickup[nickname]=Fortaleza%20Airport%20%28FOR%29&amp;dropoff[latitude]=-3.6270522&amp;dropoff[longitude]=-38.7242587&amp;dropoff[nickname]=Home%20%28Penthouse%20Cumbuco%29&amp;dropoff[formatted_address]=R.%20Olinto%20Feitosa%20Costa%2C%2032%20-%20Praia%20de%20Cumbuco%2C%20Caucaia%20-%20CE%2C%2061619-210%2C%20Brazil" target="_blank" rel="noopener">Uber: airport → condo</a>
+        <a class="btn btn-primary" id="uber-home" href="https://m.uber.com/ul/?action=setPickup&amp;pickup[latitude]=-3.7787914&amp;pickup[longitude]=-38.540554&amp;pickup[nickname]=Fortaleza%20Airport%20%28FOR%29&amp;dropoff[latitude]=-3.6270522&amp;dropoff[longitude]=-38.7242587&amp;dropoff[nickname]=Home%20%28Penthouse%20Cumbuco%29&amp;dropoff[formatted_address]=R.%20Olinto%20Feitosa%20Costa%2C%2032%20-%20Praia%20de%20Cumbuco%2C%20Caucaia%20-%20CE%2C%2061619-210%2C%20Brazil" target="_blank" rel="noopener">Uber from the airport</a>
         <a class="btn" id="gmaps-home" href="https://www.google.com/maps/search/?api=1&amp;query=R.%20Olinto%20Feitosa%20Costa%2C%2032%2C%20Cumbuco%2C%20Caucaia%20-%20CE%2C%20Brazil" target="_blank" rel="noopener">Google Maps</a>
       </div>
     </div>
@@ -166,7 +188,6 @@
 
   <!-- WIND -->
   <section id="wind" aria-labelledby="wind-h">
-    <p class="eyebrow">Live forecast · Cumbuco beach</p>
     <h2 id="wind-h">Daily wind</h2>
     <p class="intro">Knots, 6 am–6 pm. Updates each time you open the page.</p>
     <div class="legend" aria-label="Wind legend">
@@ -180,57 +201,55 @@
       <p class="loading">Loading the forecast…</p>
     </div>
     <p class="fine" id="forecast-meta"></p>
-    <p class="fine">Models miss the dune thermal boost; check the live station: <a href="https://www.windfinder.com/report/cumbuco_beach" target="_blank" rel="noopener">Windfinder live</a> · <a href="https://www.windfinder.com/forecast/cumbuco_beach" target="_blank" rel="noopener">Windfinder forecast</a> · <a href="https://www.windy.com/-3.627/-38.724?wind,-3.627,-38.724,11" target="_blank" rel="noopener">Windy</a>.</p>
+    <p class="fine">Models miss the dune thermal boost; check the live station: <a href="https://www.windfinder.com/report/cumbuco_beach" target="_blank" rel="noopener">Windfinder live</a> <a href="https://www.windfinder.com/forecast/cumbuco_beach" target="_blank" rel="noopener">Windfinder forecast</a> <a href="https://www.windy.com/-3.627/-38.724?wind,-3.627,-38.724,11" target="_blank" rel="noopener">Windy</a>.</p>
   </section>
 
   <!-- DINNERS -->
   <section id="dinners" aria-labelledby="dinners-h">
-    <p class="eyebrow">Fri · Sat · Sun</p>
     <h2 id="dinners-h">Plans and dinners</h2>
     <p class="intro">Dinners are in the village, ~8 minutes’ walk.</p>
     <article class="card trip" data-date="2026-12-19">
-      <p class="when">Saturday, Dec 19 · day</p>
+      <p class="when">Saturday, December 19, daytime</p>
       <h3>Dune buggy to Mira Beach Club, Cauípe</h3>
       <p>Beach club on Lagoa do Cauípe, about 7 km west, with kite, wing and foil lessons. Your driver will ask: “com emoção ou sem emoção?”</p>
-      <p class="links"><a class="wa" data-wa="5585992527588" href="https://wa.me/5585992527588" target="_blank" rel="noopener">WhatsApp +55 85 99252-7588</a> · <a data-maps="Mira Beach Club, Lagoa do Cauípe, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Mira%20Beach%20Club%2C%20Lagoa%20do%20Cau%C3%ADpe%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
+      <p class="links"><a class="wa" data-wa="5585992527588" href="https://wa.me/5585992527588" target="_blank" rel="noopener">WhatsApp +55 85 99252-7588</a> <a data-maps="Mira Beach Club, Lagoa do Cauípe, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Mira%20Beach%20Club%2C%20Lagoa%20do%20Cau%C3%ADpe%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
     </article>
     <div class="cards">
       <article class="card" data-date="2026-12-18">
-        <p class="when">Friday, Dec 18</p>
+        <p class="when">Friday, December 18</p>
         <h3>Le Charme</h3>
         <p class="addr">R. Alm. Soares Dutra, 93, Cumbuco</p>
-        <p class="links"><a class="wa" data-wa="5585992646580" href="https://wa.me/5585992646580" target="_blank" rel="noopener">WhatsApp +55 85 99264-6580</a> · <a data-maps="Le Charme Cumbuco, R. Alm. Soares Dutra, 93, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Charme%20Cumbuco%2C%20R.%20Alm.%20Soares%20Dutra%2C%2093%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
+        <p class="links"><a class="wa" data-wa="5585992646580" href="https://wa.me/5585992646580" target="_blank" rel="noopener">WhatsApp +55 85 99264-6580</a> <a data-maps="Le Charme Cumbuco, R. Alm. Soares Dutra, 93, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Charme%20Cumbuco%2C%20R.%20Alm.%20Soares%20Dutra%2C%2093%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
       </article>
       <article class="card" data-date="2026-12-19">
-        <p class="when">Saturday, Dec 19</p>
+        <p class="when">Saturday, December 19</p>
         <h3>Armadillo Burgers &amp; Grill</h3>
         <p>Burgers and live music.</p>
         <p class="addr">R. Alm. Saldanha da Gama, 48, Cumbuco</p>
-        <p class="links"><a class="wa" data-wa="5585987505533" href="https://wa.me/5585987505533" target="_blank" rel="noopener">WhatsApp +55 85 98750-5533</a> · <a data-maps="Armadillo Burgers & Grill, R. Alm. Saldanha da Gama, 48, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Armadillo%20Burgers%20%26%20Grill%2C%20R.%20Alm.%20Saldanha%20da%20Gama%2C%2048%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
+        <p class="links"><a class="wa" data-wa="5585987505533" href="https://wa.me/5585987505533" target="_blank" rel="noopener">WhatsApp +55 85 98750-5533</a> <a data-maps="Armadillo Burgers & Grill, R. Alm. Saldanha da Gama, 48, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Armadillo%20Burgers%20%26%20Grill%2C%20R.%20Alm.%20Saldanha%20da%20Gama%2C%2048%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
       </article>
       <article class="card" data-date="2026-12-20">
-        <p class="when">Sunday, Dec 20</p>
+        <p class="when">Sunday, December 20</p>
         <h3>La Sala Cumbuco</h3>
         <p>Rob flies out before this one. 🧑‍🚀💔</p>
-        <p class="addr">R. Alm. Pedro de Frontim, 355, Cumbuco · opens 6 pm</p>
-        <p class="links"><a class="wa" data-wa="5585981900055" href="https://wa.me/5585981900055" target="_blank" rel="noopener">WhatsApp +55 85 98190-0055</a> · <a data-maps="La Sala Cumbuco, R. Alm. Pedro de Frontim, 355, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Sala%20Cumbuco%2C%20R.%20Alm.%20Pedro%20de%20Frontim%2C%20355%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
+        <p class="addr">R. Alm. Pedro de Frontim, 355, Cumbuco. Opens 6 pm.</p>
+        <p class="links"><a class="wa" data-wa="5585981900055" href="https://wa.me/5585981900055" target="_blank" rel="noopener">WhatsApp +55 85 98190-0055</a> <a data-maps="La Sala Cumbuco, R. Alm. Pedro de Frontim, 355, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=La%20Sala%20Cumbuco%2C%20R.%20Alm.%20Pedro%20de%20Frontim%2C%20355%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p>
       </article>
     </div>
 
     <h3>More dinners</h3>
     <p class="intro">Nights to be set. All in the village.</p>
     <div class="cards compact">
-      <article class="card"><h3>Muda</h3><p>Opened in 2009 by Czech chef Honza Bednar.</p><p class="addr">R. Alm. Soares Dutra, 171</p><p class="links"><a class="wa" data-wa="5585999004024" href="https://wa.me/5585999004024" target="_blank" rel="noopener">WhatsApp</a> · <a data-maps="Muda Restaurante e Bar, R. Alm. Soares Dutra, 171, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Muda%20Restaurante%20e%20Bar%2C%20R.%20Alm.%20Soares%20Dutra%2C%20171%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
-      <article class="card"><h3>Wayra Surf Bar</h3><p>Cocktails at sunset. Closed Sundays.</p><p class="addr">R. Alm. Soares Dutra, 87</p><p class="links"><a class="wa" data-wa="5585992439644" href="https://wa.me/5585992439644" target="_blank" rel="noopener">WhatsApp</a> · <a data-maps="Wayra Surf Bar, R. Alm. Soares Dutra, 87, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Wayra%20Surf%20Bar%2C%20R.%20Alm.%20Soares%20Dutra%2C%2087%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
-      <article class="card"><h3>Exil</h3><p>German. Filet mignon on a hot stone. Closed Mondays.</p><p class="addr">R. Alm. Saldanha da Gama, 3</p><p class="links"><a class="wa" data-wa="5585987328318" href="https://wa.me/5585987328318" target="_blank" rel="noopener">WhatsApp</a> · <a data-maps="Exil Restaurante Bar, R. Alm. Saldanha da Gama, 3, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Exil%20Restaurante%20Bar%2C%20R.%20Alm.%20Saldanha%20da%20Gama%2C%203%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
-      <article class="card"><h3>Francesinha</h3><p>Local favorite. Closed Mondays.</p><p class="addr">R. Marinheiro Marcílio Dias</p><p class="links"><a class="wa" data-wa="5585992147864" href="https://wa.me/5585992147864" target="_blank" rel="noopener">WhatsApp</a> · <a data-maps="Francesinha restaurante, R. Marinheiro Marcílio Dias, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Francesinha%20restaurante%2C%20R.%20Marinheiro%20Marc%C3%ADlio%20Dias%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
+      <article class="card"><h3>Muda</h3><p>Opened in 2009 by Czech chef Honza Bednar.</p><p class="addr">R. Alm. Soares Dutra, 171</p><p class="links"><a class="wa" data-wa="5585999004024" href="https://wa.me/5585999004024" target="_blank" rel="noopener">WhatsApp</a> <a data-maps="Muda Restaurante e Bar, R. Alm. Soares Dutra, 171, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Muda%20Restaurante%20e%20Bar%2C%20R.%20Alm.%20Soares%20Dutra%2C%20171%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
+      <article class="card"><h3>Wayra Surf Bar</h3><p>Cocktails at sunset. Closed Sundays.</p><p class="addr">R. Alm. Soares Dutra, 87</p><p class="links"><a class="wa" data-wa="5585992439644" href="https://wa.me/5585992439644" target="_blank" rel="noopener">WhatsApp</a> <a data-maps="Wayra Surf Bar, R. Alm. Soares Dutra, 87, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Wayra%20Surf%20Bar%2C%20R.%20Alm.%20Soares%20Dutra%2C%2087%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
+      <article class="card"><h3>Exil</h3><p>German. Filet mignon on a hot stone. Closed Mondays.</p><p class="addr">R. Alm. Saldanha da Gama, 3</p><p class="links"><a class="wa" data-wa="5585987328318" href="https://wa.me/5585987328318" target="_blank" rel="noopener">WhatsApp</a> <a data-maps="Exil Restaurante Bar, R. Alm. Saldanha da Gama, 3, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Exil%20Restaurante%20Bar%2C%20R.%20Alm.%20Saldanha%20da%20Gama%2C%203%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
+      <article class="card"><h3>Francesinha</h3><p>Local favorite. Closed Mondays.</p><p class="addr">R. Marinheiro Marcílio Dias</p><p class="links"><a class="wa" data-wa="5585992147864" href="https://wa.me/5585992147864" target="_blank" rel="noopener">WhatsApp</a> <a data-maps="Francesinha restaurante, R. Marinheiro Marcílio Dias, Cumbuco, Caucaia - CE" href="https://www.google.com/maps/search/?api=1&amp;query=Francesinha%20restaurante%2C%20R.%20Marinheiro%20Marc%C3%ADlio%20Dias%2C%20Cumbuco%2C%20Caucaia%20-%20CE" target="_blank" rel="noopener">Map</a></p></article>
     </div>
     <div class="map" id="village-map" role="region" aria-label="Map of Cumbuco village with home and the restaurants"></div>
   </section>
 
   <!-- HELP -->
   <section id="help" class="help" aria-labelledby="help-h">
-    <p class="eyebrow">Emergency</p>
     <h2 id="help-h">If something goes wrong</h2>
     <div class="alert">
       <p class="alert-title">Major trauma: Uber to IJF.</p>
@@ -265,26 +284,24 @@
     <h3>Contacts</h3>
     <ul class="contacts">
       <li><strong>Brandon</strong> <span class="muted">(upstairs)</span><br><a class="wa" data-wa="13363378532" href="https://wa.me/13363378532" target="_blank" rel="noopener">WhatsApp +1 336-337-8532</a></li>
-      <li><strong>Weidda</strong> <span class="muted">(property manager, Manzon)</span><br><a class="wa" data-wa="5585998555173" href="https://wa.me/5585998555173" target="_blank" rel="noopener">WhatsApp +55 85 99855-5173</a> · <a href="mailto:weidda_thum@hotmail.com">weidda_thum@hotmail.com</a></li>
-      <li><strong>U.S. Consulate General Recife</strong> <span class="muted">(covers Ceará)</span><br><a href="tel:+558140420050">+55 81 4042-0050</a> · after hours <a href="tel:+558134163050">+55 81 3416-3050</a> · <a href="mailto:RecifeACS@state.gov">RecifeACS@state.gov</a><br><span class="muted">U.S. Consular Agency in Fortaleza: <a href="mailto:fortalezaacs@state.gov">fortalezaacs@state.gov</a></span></li>
+      <li><strong>Weidda</strong> <span class="muted">(property manager, Manzon)</span><br><a class="wa" data-wa="5585998555173" href="https://wa.me/5585998555173" target="_blank" rel="noopener">WhatsApp +55 85 99855-5173</a> <a href="mailto:weidda_thum@hotmail.com">weidda_thum@hotmail.com</a></li>
+      <li><strong>U.S. Consulate General Recife</strong> <span class="muted">(covers Ceará)</span><br><a href="tel:+558140420050">+55 81 4042-0050</a>, after hours <a href="tel:+558134163050">+55 81 3416-3050</a> <a href="mailto:RecifeACS@state.gov">RecifeACS@state.gov</a><br><span class="muted">U.S. Consular Agency in Fortaleza: <a href="mailto:fortalezaacs@state.gov">fortalezaacs@state.gov</a></span></li>
     </ul>
   </section>
 
   <!-- HOME -->
   <section id="home" aria-labelledby="home-h">
-    <p class="eyebrow">Home base</p>
     <h2 id="home-h">Your place</h2>
     <ul class="plain">
       <li>Same building as us; we’re upstairs. Lattes, caipirinhas, breakfast.</li>
       <li>Next door: Kitecabana (kite school, coconut water, live music).</li>
       <li>Village center: 10-minute beach walk, or a ~$3.50 Uber.</li>
-      <li>Apartment issues: <strong>Weidda</strong>, Manzon. <a class="wa" data-wa="5585998555173" href="https://wa.me/5585998555173" target="_blank" rel="noopener">WhatsApp</a> · <a href="mailto:weidda_thum@hotmail.com">Email</a></li>
+      <li>Apartment issues: <strong>Weidda</strong>, Manzon. <a class="wa" data-wa="5585998555173" href="https://wa.me/5585998555173" target="_blank" rel="noopener">WhatsApp</a> <a href="mailto:weidda_thum@hotmail.com">Email</a></li>
     </ul>
   </section>
 
   <!-- FACTS -->
   <section id="facts" aria-labelledby="facts-h">
-    <p class="eyebrow">Fun facts</p>
     <h2 id="facts-h">About Cumbuco</h2>
     <ol class="facts" id="facts-list">
       <li>The name likely comes from <em>cumbuca</em>, a gourd bowl.</li>
@@ -313,7 +330,7 @@
 </main>
 
 <footer class="footer">
-  <p>Made with love by Brandon &amp; Kelly. 🐐🪁</p>
+  <p>Made with love by Brandon and Kelly.</p>
   <details>
     <summary>Sources</summary>
     <ul class="sources">
@@ -332,6 +349,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
-<script src="app.js?v=3" defer></script>
+<script src="app.js?v=4" defer></script>
 </body>
 </html>
