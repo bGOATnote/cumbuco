@@ -1,6 +1,6 @@
 /* Offline copy of the page for the airport, where data may not work yet.
    Pages: network first, cache as fallback. Forecast and map tiles are not cached here. */
-var CACHE = 'cumbuco-v2';
+var CACHE = 'cumbuco-v3';
 var SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './assets/icon.svg', './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png'];
 

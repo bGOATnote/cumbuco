@@ -97,7 +97,7 @@ def main():
         check(page.locator('.day-card.today[data-date="2026-12-18"]').count() == 1, 'today highlighted in forecast')
         check(page.locator('#timeline li.today[data-date="2026-12-18"]').count() == 1, 'today highlighted in timeline')
         check(page.locator('#timeline li.past').count() == 3, 'earlier days dimmed')
-        check(page.locator('.card.today h3').inner_text() == 'Le Charme', 'Friday dinner card highlighted')
+        check(page.locator('.card.today h3').first.inner_text() == 'Le Charme', 'Friday dinner card highlighted')
         check('Tonight: Le Charme' in page.locator('#status').inner_text(), 'status shows tonight’s dinner')
         check('Water' in page.locator('.day-card').first.inner_text(), 'water temp from marine data')
         check('5:10 am to 5:30 pm' in page.locator('#fact-sun').inner_text(), 'sun fact uses live sunrise')
@@ -117,7 +117,7 @@ def main():
         help_r = page.evaluate("(() => { const r = document.querySelector('.nav-help').getBoundingClientRect(); return r.right <= window.innerWidth && r.left >= 0; })()")
         check(help_r, 'Help pill fully visible')
         page.mouse.wheel(0, -4000)
-        for num in ['13363378532', '5585998555173', '5585992646580', '5585987505533', '5585981900055']:
+        for num in ['13363378532', '5585998555173', '5585992646580', '5585987505533', '5585981900055', '5585992527588', '5585999004024', '5585992439644', '5585987328318', '5585992147864']:
             check(page.locator(f'a[href="https://wa.me/{num}"]').count() >= 1, f'WhatsApp link {num}')
         for t in ['tel:192', 'tel:193', 'tel:190', 'tel:+558140420050', 'tel:+558134163050']:
             check(page.locator(f'a[href="{t}"]').count() == 1, f'dial link {t}')
@@ -132,7 +132,7 @@ def main():
         check(clip == addr, 'copy button copies the Uber address')
 
         check(page.locator('#airport-map .leaflet-tile-pane').count() == 1, 'airport map renders')
-        check(page.locator('#village-map .leaflet-tooltip').count() == 4, 'village map has home + 3 dinners')
+        check(page.locator('#village-map .leaflet-tooltip').count() == 4 and page.locator('#village-map path.leaflet-interactive').count() == 8, 'village map: home, 3 dinners labeled, 4 more pins')
 
         overflow = page.evaluate('document.documentElement.scrollWidth - window.innerWidth')
         check(overflow <= 0, f'no horizontal scroll at 390px (overflow {overflow})')

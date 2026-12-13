@@ -24,8 +24,15 @@
     armadillo: { lat: -3.6259997, lng: -38.7284723, name: 'Armadillo (Sat)' },
     lasala: { lat: -3.6273067, lng: -38.7275637, name: 'La Sala (Sun)' }
   };
+  var MORE = [
+    { lat: -3.6263582, lng: -38.7287087, name: 'Muda' },
+    { lat: -3.6265443, lng: -38.7281527, name: 'Wayra Surf Bar' },
+    { lat: -3.6257576, lng: -38.728361, name: 'Exil' },
+    { lat: -3.6262487, lng: -38.7277364, name: 'Francesinha' }
+  ];
 
   var DINNERS = { '2026-12-18': 'Le Charme', '2026-12-19': 'Armadillo', '2026-12-20': 'La Sala' };
+  var DAYPLANS = { '2026-12-19': 'Dune buggy to Mira' };
 
   /* ---------- helpers ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -110,7 +117,7 @@
       status.textContent = 'Arrival day! Text Brandon when you land.';
     } else if (dt <= dayNum('2026-12-20')) {
       var dinner = DINNERS[t];
-      status.textContent = 'Day ' + (dt - d0 + 1) + ' in Cumbuco' + (dinner ? ' · Tonight: ' + dinner : '');
+      status.textContent = 'Day ' + (dt - d0 + 1) + ' in Cumbuco' + (DAYPLANS[t] ? ' · ' + DAYPLANS[t] : '') + (dinner ? ' · Tonight: ' + dinner : '');
     } else {
       status.textContent = 'Thanks for coming. Come back soon. 🌊';
     }
@@ -297,6 +304,11 @@
     pin(PLACES.lecharme, '#14a3a8', 'left');
     pin(PLACES.armadillo, '#14a3a8', 'top');
     pin(PLACES.lasala, '#14a3a8', 'bottom');
+    MORE.forEach(function (p) {
+      pts.push([p.lat, p.lng]);
+      L.circleMarker([p.lat, p.lng], { radius: 6, color: '#0b3a53', weight: 2, fillColor: '#fff', fillOpacity: 1 })
+        .addTo(vm).bindTooltip(p.name, { direction: 'top', offset: [0, -5] });
+    });
     vm.fitBounds(pts, { paddingTopLeft: [100, 40], paddingBottomRight: [70, 40], maxZoom: 17 });
   }
 

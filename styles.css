@@ -148,6 +148,9 @@ h3{font-size:20px;margin:28px 0 8px;color:var(--navy)}
 .card .when{margin:0;font-weight:800;color:var(--teal);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
 .card .addr{font-size:15px;color:var(--muted)}
 .card .links{font-size:15px}
+.card.trip{margin-bottom:12px;background:var(--sand);border-color:#e6d6bd}
+.card.trip .when{color:#7a4a12}
+.cards.compact h3{font-size:18px}
 
 /* help */
 .help .eyebrow{color:var(--red)}
