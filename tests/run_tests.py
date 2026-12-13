@@ -100,16 +100,23 @@ def main():
         check(page.locator('.card.today h3').inner_text() == 'Le Charme', 'Friday dinner card highlighted')
         check('Tonight: Le Charme' in page.locator('#status').inner_text(), 'status shows tonight’s dinner')
         check('Water' in page.locator('.day-card').first.inner_text(), 'water temp from marine data')
-        check('up at 5:10 am' in page.locator('#fact-sun').inner_text(), 'sun fact uses live sunrise')
+        check('5:10 am to 5:30 pm' in page.locator('#fact-sun').inner_text(), 'sun fact uses live sunrise')
         check(page.locator('.day-card').first.locator('.bar').count() == 13, '13 hourly bars, 6 am to 6 pm')
 
         addr = page.locator('#uber-address').inner_text()
         check(addr == 'R. Olinto Feitosa Costa, 32 - Praia de Cumbuco, Caucaia - CE, 61619-210, Brazil', 'Uber address matches the Uber receipt')
         uh = page.locator('#uber-home').get_attribute('href')
-        check(uh.startswith('https://m.uber.com/ul/?action=setPickup') and 'dropoff[latitude]=-3.6270522' in uh
-              and 'Olinto' in uh, 'Uber deep link to home')
         ui = page.locator('#uber-ijf').get_attribute('href')
         check('dropoff[latitude]=-3.7344177' in ui and 'Bar%C3%A3o' in ui, 'Uber deep link to IJF')
+        check(uh.startswith('https://m.uber.com/ul/?action=setPickup') and 'dropoff[latitude]=-3.6270522' in uh
+              and 'Olinto' in uh and 'pickup[latitude]=-3.7787914' in uh, 'Uber deep link airport -> home')
+        check('pickup=my_location' in ui, 'IJF link picks up where you are')
+        page.mouse.wheel(0, 4000); page.wait_for_timeout(400)
+        navtop = page.evaluate("document.querySelector('.nav').getBoundingClientRect().top")
+        check(abs(navtop) < 2, f'nav stays pinned while scrolling (top {navtop})')
+        help_r = page.evaluate("(() => { const r = document.querySelector('.nav-help').getBoundingClientRect(); return r.right <= window.innerWidth && r.left >= 0; })()")
+        check(help_r, 'Help pill fully visible')
+        page.mouse.wheel(0, -4000)
         for num in ['13363378532', '5585998555173', '5585992646580', '5585987505533', '5585981900055']:
             check(page.locator(f'a[href="https://wa.me/{num}"]').count() >= 1, f'WhatsApp link {num}')
         for t in ['tel:192', 'tel:193', 'tel:190', 'tel:+558140420050', 'tel:+558134163050']:
@@ -167,6 +174,7 @@ def main():
         page.goto(base + '?today=2026-12-20', wait_until='load'); page.wait_for_timeout(800)
         check('Can’t reach the forecast' in page.locator('#forecast').inner_text(), 'clear message when forecast is unreachable')
         check('Map needs a connection' in page.locator('#airport-map').inner_text(), 'map fallback without Leaflet')
+        check(page.locator('#uber-ijf').get_attribute('href').startswith('https://m.uber.com/'), 'emergency Uber link works even if scripts fail')
         check(not errors, f'no page errors offline ({errors[:2]})')
         check('Rob flies out first' in page.locator('#timeline').inner_text(), 'Sunday note about Rob')
         ctx.close()

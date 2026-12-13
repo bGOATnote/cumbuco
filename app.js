@@ -18,11 +18,11 @@
       name: 'IJF - Instituto Dr. José Frota',
       address: 'Rua Barão do Rio Branco, 1816 - Centro, Fortaleza - CE, 60025-061, Brazil'
     },
-    airport: { lat: -3.7787914, lng: -38.540554, name: 'Fortaleza Airport (FOR) terminal' },
+    airport: { lat: -3.7787914, lng: -38.540554, name: 'Fortaleza Airport (FOR)' },
     kitecabana: { lat: -3.6272727, lng: -38.723977, name: 'Kitecabana' },
-    lecharme: { lat: -3.626476, lng: -38.7282258, name: 'Le Charme · Fri' },
-    armadillo: { lat: -3.6259997, lng: -38.7284723, name: 'Armadillo · Sat' },
-    lasala: { lat: -3.6273067, lng: -38.7275637, name: 'La Sala · Sun' }
+    lecharme: { lat: -3.626476, lng: -38.7282258, name: 'Le Charme (Fri)' },
+    armadillo: { lat: -3.6259997, lng: -38.7284723, name: 'Armadillo (Sat)' },
+    lasala: { lat: -3.6273067, lng: -38.7275637, name: 'La Sala (Sun)' }
   };
 
   var DINNERS = { '2026-12-18': 'Le Charme', '2026-12-19': 'Armadillo', '2026-12-20': 'La Sala' };
@@ -57,8 +57,11 @@
   var BAND_COLOR = ['#c3d6dd', '#8fd3d6', '#14a3a8', '#0b3a53', '#c8472a'];
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  function uberLink(p) {
-    return 'https://m.uber.com/ul/?action=setPickup&pickup=my_location' +
+  function uberLink(p, from) {
+    var pick = from
+      ? '&pickup[latitude]=' + from.lat + '&pickup[longitude]=' + from.lng + '&pickup[nickname]=' + encodeURIComponent(from.name)
+      : '&pickup=my_location';
+    return 'https://m.uber.com/ul/?action=setPickup' + pick +
       '&dropoff[latitude]=' + p.lat + '&dropoff[longitude]=' + p.lng +
       '&dropoff[nickname]=' + encodeURIComponent(p.name) +
       '&dropoff[formatted_address]=' + encodeURIComponent(p.address);
@@ -69,7 +72,7 @@
   function wireLinks() {
     $all('[data-wa]').forEach(function (a) { a.href = 'https://wa.me/' + a.getAttribute('data-wa'); });
     $all('[data-maps]').forEach(function (a) { a.href = mapsLink(a.getAttribute('data-maps')); });
-    $('#uber-home').href = uberLink(PLACES.home);
+    $('#uber-home').href = uberLink(PLACES.home, PLACES.airport);
     $('#uber-ijf').href = uberLink(PLACES.ijf);
     $('#gmaps-home').href = mapsLink('R. Olinto Feitosa Costa, 32, Cumbuco, Caucaia - CE, Brazil');
     $('#airport-gmaps').href = mapsLink('Aeroporto Internacional de Fortaleza Pinto Martins');
@@ -130,7 +133,12 @@
   function marineURL() {
     return 'https://marine-api.open-meteo.com/v1/marine?latitude=' + SEA.lat + '&longitude=' + SEA.lng +
       '&hourly=sea_surface_temperature&daily=wave_height_max&timezone=' + encodeURIComponent(TZ) +
-      '&start_date=' + TRIP.start + '&end_date=' + TRIP.end;
+      '&start_date=' + TRIP.start + '&end_date=' + marineEnd();
+  }
+  // the marine API only forecasts about 8 days ahead
+  function marineEnd() {
+    var limit = addDays(todayISO(), 7);
+    return dayNum(limit) < dayNum(TRIP.end) ? (dayNum(limit) < dayNum(TRIP.start) ? TRIP.start : limit) : TRIP.end;
   }
   function getJSON(url, ms) {
     var ctrl = 'AbortController' in window ? new AbortController() : null;
@@ -200,12 +208,12 @@
       var dayGusts = gusts.slice(3).filter(function (v) { return v != null; });
       var gust = dayGusts.length ? Math.max.apply(null, dayGusts) : D.wind_gusts_10m_max[di];
       var dir = D.wind_direction_10m_dominant[di];
-      var b = band(peak);
+      var b = band(Math.round(peak));
 
       // longest run of 14 kn or more between 9 am and 6 pm
       var best = null, run = null;
       for (var k = 3; k < speeds.length; k++) {
-        if (speeds[k] != null && speeds[k] >= 14) { if (!run) run = { s: k, e: k }; else run.e = k; }
+        if (speeds[k] != null && Math.round(speeds[k]) >= 14) { if (!run) run = { s: k, e: k }; else run.e = k; }
         else if (run) { if (!best || run.e - run.s > best.e - best.s) best = run; run = null; }
       }
       if (run && (!best || run.e - run.s > best.e - best.s)) best = run;
@@ -216,7 +224,7 @@
         if (v == null) return '<div class="bar" style="height:3px;background:#eee"></div>';
         var pct = Math.max(4, Math.min(100, v / 34 * 100));
         var lbl = (idx % 2 === 0) ? '<span>' + Math.round(v) + '</span>' : '';
-        return '<div class="bar" title="' + hourLabel(6 + idx) + ': ' + Math.round(v) + ' kn" style="height:' + pct.toFixed(0) + '%;background:' + BAND_COLOR[band(v)] + '">' + lbl + '</div>';
+        return '<div class="bar" title="' + hourLabel(6 + idx) + ': ' + Math.round(v) + ' kn" style="height:' + pct.toFixed(0) + '%;background:' + BAND_COLOR[band(Math.round(v))] + '">' + lbl + '</div>';
       }).join('');
       var hours = speeds.map(function (_, idx) { return '<div>' + (idx % 2 === 0 ? hourLabel(6 + idx) : '') + '</div>'; }).join('');
 
@@ -255,7 +263,7 @@
     if (!li || !w || !w.daily || !w.daily.sunrise || !w.daily.sunrise.length) return;
     var sr = time12(w.daily.sunrise[0].slice(11, 16));
     var ss = time12(w.daily.sunset[0].slice(11, 16));
-    li.innerHTML = '<strong>Equator light.</strong> At 3.6° south, sunrise and sunset barely move all year. This week: up at ' + esc(sr) + ', down at ' + esc(ss) + '.';
+    li.textContent = 'At 3.6° south, sunrise and sunset barely move all year. This week: ' + sr + ' to ' + ss + '.';
   }
 
   /* ---------- maps ---------- */
@@ -275,7 +283,7 @@
     var am = L.map('airport-map', opts).setView([PLACES.airport.lat, PLACES.airport.lng], 16);
     L.tileLayer(tiles, { maxZoom: 19, attribution: attr }).addTo(am);
     L.circleMarker([PLACES.airport.lat, PLACES.airport.lng], { radius: 9, color: '#0b3a53', weight: 3, fillColor: '#ffd166', fillOpacity: 1 })
-      .addTo(am).bindTooltip('Terminal. Uber: Gate 6, Level 1 curb', { permanent: true, direction: 'top', offset: [0, -8] });
+      .addTo(am).bindTooltip('Terminal. Uber: Door 6, Level 1 curb', { permanent: true, direction: 'top', offset: [0, -8] });
 
     var vm = L.map('village-map', opts);
     L.tileLayer(tiles, { maxZoom: 19, attribution: attr }).addTo(vm);
@@ -285,11 +293,11 @@
       L.circleMarker([p.lat, p.lng], { radius: 8, color: '#0b3a53', weight: 2, fillColor: fill, fillOpacity: 1 })
         .addTo(vm).bindTooltip(p.name, { permanent: true, direction: dir || 'top', offset: [0, -6] });
     }
-    pin(PLACES.home, '#ffd166', 'bottom');
+    pin({ lat: PLACES.home.lat, lng: PLACES.home.lng, name: 'Home' }, '#ffd166', 'right');
     pin(PLACES.lecharme, '#14a3a8', 'left');
     pin(PLACES.armadillo, '#14a3a8', 'top');
     pin(PLACES.lasala, '#14a3a8', 'bottom');
-    vm.fitBounds(pts, { padding: [40, 40] });
+    vm.fitBounds(pts, { paddingTopLeft: [100, 40], paddingBottomRight: [70, 40], maxZoom: 17 });
   }
 
   /* ---------- boot ---------- */

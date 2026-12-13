@@ -30,7 +30,7 @@ img,svg{max-width:100%}
 
 /* hero */
 .hero{position:relative;color:#fff;background:linear-gradient(180deg,#0b3a53 0%,#0e5f74 55%,#14a3a8 100%);padding-bottom:70px;overflow:hidden}
-.nav{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(11,58,83,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav{position:sticky;top:0;z-index:1000;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));background:rgba(11,58,83,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .nav::-webkit-scrollbar{display:none}
 .nav a{flex:0 0 auto;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1)}
 .nav a:hover{background:rgba(255,255,255,.2);color:#fff}
@@ -38,13 +38,14 @@ img,svg{max-width:100%}
 .hero-inner{max-width:880px;margin:0 auto;padding:36px 20px 0}
 .kicker{margin:0;text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;opacity:.85}
 .hero h1{font-size:clamp(32px,8vw,54px);line-height:1.05;margin:10px 0 10px;letter-spacing:-.02em}
-.lede{margin:0 0 16px;font-size:19px;opacity:.95;max-width:34ch}
+.lede{margin:0 0 4px;font-size:19px;opacity:.95;max-width:34ch}
+.sign{margin:0 0 16px;font-style:italic;opacity:.85}
 .status{display:inline-block;margin:0 0 24px;padding:8px 14px;border-radius:999px;background:var(--sun);color:var(--navy);font-weight:700;font-size:15px}
 .crew{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.crew li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px}
+.crew li{background:rgba(11,58,83,.38);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px}
 .crew .emoji{font-size:30px;line-height:1.1}
 .crew strong{font-size:18px}
-.crew li span:last-child{font-size:14px;line-height:1.35;opacity:.92}
+.crew li span:last-child{font-size:14px;line-height:1.35}
 .waves{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
 
 /* layout */
@@ -62,7 +63,7 @@ h3{font-size:20px;margin:28px 0 8px;color:var(--navy)}
 /* week */
 .week{padding-top:8px;border-top:0}
 .timeline{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.timeline li{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.timeline li{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .timeline .day{font-weight:800;color:var(--teal);font-size:15px}
 .timeline li.today{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset;background:#f0fbfb}
 .timeline li.today .day::after{content:" · today";font-weight:700;color:var(--coral)}
@@ -106,6 +107,7 @@ h3{font-size:20px;margin:28px 0 8px;color:var(--navy)}
 .btn-danger{background:var(--red);border-color:var(--red);color:#fff}
 .btn-danger:hover{background:#8f1d17;color:#fff}
 .btn-light{background:#fff}
+.address-card + .plain{margin-top:18px}
 .note{margin-top:16px;background:var(--foam);border-radius:var(--radius);padding:4px 16px}
 .note p{margin:12px 0}
 
