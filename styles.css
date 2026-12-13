@@ -184,7 +184,7 @@ h3{font-weight:600;font-size:20px;margin:28px 0 8px;color:var(--ocean)}
   .crew{grid-template-columns:repeat(5,1fr)}
   .crew li,.crew li:nth-child(odd),.crew li:nth-child(even){padding:18px 16px 20px;border-right:1px solid var(--line);border-bottom:0}
   .crew li:first-child{padding-left:0}
-  .crew li:last-child{border-right:0}
+  .crew li:last-child{border-right:0;grid-column:auto}
   .forecast{grid-template-columns:1fr 1fr}
   .map{height:380px}
   .timeline{grid-template-columns:repeat(3,1fr);border-top:0;gap:0 24px}
